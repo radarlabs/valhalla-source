@@ -192,8 +192,11 @@ inline bool BidirectionalAStar::ExpandInner(baldr::GraphReader& graphreader,
   // edges while still expanding on the next level since we can still transition down to
   // that level. If using a shortcut, set the shortcuts mask.
   if (meta.edge->is_shortcut()) {
-    // Skip shortcuts if hierarchy limits are disabled
-    if (ignore_hierarchy_limits_ || !get_opp_edge_data())
+    // Skip shortcuts if hierarchy limits are disabled. Also skip them when a country
+    // crossing penalty is set: shortcuts can contract border control nodes, so the
+    // penalty would never be applied and the search could pick a cross-border path.
+    if (ignore_hierarchy_limits_ || costing_->has_country_crossing_penalty() ||
+        !get_opp_edge_data())
       return false;
 
     const auto& opp_edgestatus = FORWARD ? edgestatus_reverse_ : edgestatus_forward_;

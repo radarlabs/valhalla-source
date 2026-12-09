@@ -316,6 +316,16 @@ public:
                               uint8_t& restriction_idx) const = 0;
 
   /**
+   * Returns true if the request sets a country crossing penalty. Border control nodes
+   * can be contracted into shortcut edges, and the penalty is never applied while a path
+   * algorithm traverses a shortcut, so algorithms should skip shortcuts when this is true.
+   * @return Returns true if a country crossing penalty is set.
+   */
+  inline bool has_country_crossing_penalty() const {
+    return has_country_crossing_penalty_;
+  }
+
+  /**
    * Checks if any edge exclusion is present.
    * This checks if bridges, tolls, tunnels, ferries
    * or highways are excluded in the request.
@@ -1133,6 +1143,7 @@ protected:
   bool exclude_highways_{false};
   bool exclude_ferries_{false};
   bool has_excludes_{false};
+  bool has_country_crossing_penalty_{false};
   bool default_hierarchy_limits{true};
   bool use_hierarchy_limits{true};
 
@@ -1162,6 +1173,7 @@ protected:
     country_crossing_cost_ = {costing_options.country_crossing_cost() +
                                   costing_options.country_crossing_penalty(),
                               costing_options.country_crossing_cost()};
+    has_country_crossing_penalty_ = costing_options.country_crossing_penalty() > 0.f;
     gate_cost_ = {costing_options.gate_cost() + costing_options.gate_penalty(),
                   costing_options.gate_cost()};
     private_access_cost_ = {costing_options.gate_cost() + costing_options.private_access_penalty(),
