@@ -195,8 +195,7 @@ inline bool BidirectionalAStar::ExpandInner(baldr::GraphReader& graphreader,
     // Skip shortcuts if hierarchy limits are disabled. Also skip them when a country
     // crossing penalty is set: shortcuts can contract border control nodes, so the
     // penalty would never be applied and the search could pick a cross-border path.
-    if (ignore_hierarchy_limits_ || costing_->has_country_crossing_penalty() ||
-        !get_opp_edge_data())
+    if (ignore_hierarchy_limits_ || costing_->has_country_crossing_penalty() || !get_opp_edge_data())
       return false;
 
     const auto& opp_edgestatus = FORWARD ? edgestatus_reverse_ : edgestatus_forward_;
