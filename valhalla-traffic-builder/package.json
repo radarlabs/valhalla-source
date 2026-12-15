@@ -22,5 +22,13 @@
     "sqlite": "^5.1.1",
     "sqlite3": "^6.0.1",
     "undici": "^7.29.1"
+  },
+  "overrides": {
+    "sqlite3": {
+      "tar": "^8.0.2"
+    },
+    "node-gyp@12": {
+      "tar": "^8.0.2"
+    }
   }
 }
